@@ -9,12 +9,14 @@ import {
   InCorrectMessage,
   QuizStatus,
 } from "./common/AppEnum";
-import Lottie from "lottie-react";
+import dynamic from "next/dynamic";
 import inCorrectAnimation from "../../public/incorrect-animation.json"; // Path to your animation
 import celebrate from "../../public/celebrate.json"; // Path to your animation
 import celebrate2 from "../../public/celebrate2.json"; // Path to your animation
 import Swal from "sweetalert2";
 import Image from "next/image";
+
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 type QuizPageProps = {
   submit: () => void;

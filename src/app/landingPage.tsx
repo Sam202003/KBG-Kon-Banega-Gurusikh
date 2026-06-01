@@ -39,9 +39,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ submit }) => {
     }
   };
 
-  const getScoreCardLength = () => {
-    return sessionStorage.getItem("scoreCard");
-  };
+  const hasScoreCards =
+    scoreCardLength !== null && scoreCardLength > 0;
 
   const handleViewScore = () => {
     setFlipClass(styles.flip);
@@ -105,7 +104,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ submit }) => {
               >
                 START
               </button>
-              {getScoreCardLength() && !viewScore ? (
+              {hasScoreCards && !viewScore ? (
                 <div>
                   <button
                     className={`view-score ${flipClass}`}
@@ -147,7 +146,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ submit }) => {
           </table>
         </div>
       )}
-      {getScoreCardLength() && viewScore ? (
+      {hasScoreCards && viewScore ? (
         <div>
           <button className={styles.glowOnHover} onClick={handleGoBack}>
             Go Back

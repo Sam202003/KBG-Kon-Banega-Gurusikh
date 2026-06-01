@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import styles from "./page.module.css";
 import LandingPage from "./landingPage";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { QuizStatus } from "./common/AppEnum";
-import QuizPage from "./quizPage";
 import { UserDataModel } from "./common/UserModel";
+
+const QuizPage = dynamic(() => import("./quizPage"), { ssr: false });
 
 export default function Home() {
   const [counter, setCounter] = useState<number>(-1);
@@ -49,7 +50,7 @@ export default function Home() {
         setQuizStatus(QuizStatus.NOT_STARTED);
       }
     }
-  });
+  }, []);
 
   const handleSubmit = (name: string) => {
     setCounter(3);
