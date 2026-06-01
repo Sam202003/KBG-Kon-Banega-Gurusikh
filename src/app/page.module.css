@@ -45,8 +45,10 @@
 
 .logoKbg {
   border-radius: 50%;
-  background: #C48A25;
+  background: #c48a25;
   box-shadow: 0 4px 15px 0 rgba(116, 79, 168, 0.75);
+  width: min(280px, 78vw) !important;
+  height: auto !important;
 }
 
 .animationContainer {
@@ -102,25 +104,30 @@
 
 
 .glowOnHover {
-  font-size: 16px;
-  font-family:'Raleway';
-  width: 220px;
-  height: 42px;
+  font-size: 17px;
+  font-family: "Raleway";
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  width: 100%;
+  height: 52px;
   border: none;
   outline: none;
   color: #fff;
   text-transform: uppercase;
-  /* background: #111; */
-  /* background: linear-gradient(to right, yellow, #C48A25); */
-  background-image: linear-gradient(to left , #4F1787 10%, #EB3678  51%, #180161  100%);
+  background-image: linear-gradient(to left, #4f1787 10%, #eb3678 51%, #180161 100%);
   background-size: 200% auto;
   transition: 0.5s;
-  box-shadow: 0 0 20px #eee;
+  box-shadow: 0 4px 24px rgba(235, 54, 120, 0.45);
   cursor: pointer;
   position: relative;
   z-index: 0;
-  border-radius: 10px;
-  
+  border-radius: 12px;
+}
+
+.glowOnHover:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 .glowOnHover:hover {
@@ -197,18 +204,31 @@
 .actionContainer {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
+  width: 100%;
+  gap: 12px;
+}
+
+.actionContainer > div {
+  width: 100%;
+}
+
+.actionContainer :global(.view-score) {
+  width: 100%;
+  margin: 0;
+  display: block;
 }
 
 .form {
-  padding: 24px;
-  width: 365px;
+  padding: 24px 32px;
+  width: 100%;
+  max-width: 400px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  height: 200px;
-  row-gap: 33px;
+  min-height: 200px;
+  row-gap: 28px;
   margin-top: 20px;
 }
 
@@ -313,14 +333,17 @@
   display: flex;
   flex-direction: row;
   align-items: center;
+  justify-content: center;
+  width: 100%;
 }
 
 .input {
-  height: 45px;
-  padding: 10px 0 4px 12px;
-  font-size: 16px;
-  width: 226px;
-  border-radius: 9px;
+  height: 52px;
+  padding: 10px 16px;
+  font-size: 17px;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 12px;
   color: #180161;
   font-weight: 600;
   background: #fff;
@@ -353,55 +376,171 @@
   animation: fade 1s linear;
 }
 
-.tableContainer {
-  /* padding: 24px; */
+/* Leaderboard */
+.mainLeaderboard {
+  justify-content: flex-start;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 4vw, 2rem);
+  min-height: 100dvh;
   width: 100%;
-  justify-content: center;
-  height: 100%;
-  max-height: 400px;
+  box-sizing: border-box;
+}
+
+.leaderboardView {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  flex: 1;
+  gap: 1.25rem;
+  min-height: 0;
+  margin: 0 auto;
+}
+
+.leaderboardCard {
+  width: 100%;
+  flex: 1;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(1, 43, 57, 0.82);
+  border: 1px solid rgba(226, 184, 66, 0.4);
+  border-radius: 20px;
+  padding: 1.25rem 1rem 1rem;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.leaderboardLogo {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(200px, 50vw) !important;
+  height: auto !important;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.leaderboardTitle {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-family: "Raleway", sans-serif;
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 700;
+  color: #e2b842;
+  margin: 0 0 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.leaderboardView .tableContainer {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  height: auto;
+  max-height: min(52vh, 420px);
   overflow-y: auto;
   overflow-x: hidden;
+  border-radius: 12px;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* Add these styles to your existing CSS file (page.module.css) */
-
-.table {
-  background-color: transparent;
-  background-image: url("/public/logo_kbg.jpeg");
-  background-size: cover; /* Adjusts the image to cover the entire table */
-  background-repeat: no-repeat; /* Ensures the image does not repeat */
-  background-position: center; /* Centers the image */
-  width: 100%; /* Make sure the table takes full width */
-  /* height: 100%; Make sure the table takes full height */
+.leaderboardTable {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: transparent !important;
+  height: auto !important;
+  overflow: visible;
 }
 
-.alignCenter {
-  top: 48% !important;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.leaderboardTable thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(1, 43, 57, 0.98);
 }
 
-/* Custom scrollbar styles */
-.tableContainer::-webkit-scrollbar {
-  width: 12px;
-  /* Width of the scrollbar */
+.leaderboardTable th {
+  border-bottom: 2px solid rgba(226, 184, 66, 0.55);
+  color: #e2b842 !important;
+  font-size: 0.95rem;
+  font-family: "Raleway", sans-serif;
+  font-weight: 700;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
 }
 
-.tableContainer::-webkit-scrollbar-track {
-  background: #c2b9b9;
-  /* Color of the track */
+.leaderboardTable td {
+  color: #fff !important;
+  font-weight: 500;
+  font-family: "Raleway", sans-serif;
+  padding: 0.85rem 0.5rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  word-break: break-word;
+}
+
+.leaderboardTable th:nth-child(1),
+.leaderboardTable td:nth-child(1) {
+  width: 16%;
+}
+
+.leaderboardTable th:nth-child(2),
+.leaderboardTable td:nth-child(2) {
+  width: 54%;
+  text-align: left !important;
+  padding-left: 1rem;
+  padding-right: 0.75rem;
+}
+
+.leaderboardTable th:nth-child(3),
+.leaderboardTable td:nth-child(3) {
+  width: 30%;
+  font-weight: 700;
+  color: #f5dc8a !important;
+}
+
+.leaderboardTable tbody tr:hover td {
+  background: rgba(72, 58, 153, 0.4);
+}
+
+.leaderboardEmpty {
+  text-align: center !important;
+  padding: 2rem 1rem !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-size: 0.95rem;
+}
+
+.leaderboardActions {
+  width: 100%;
+  max-width: 440px;
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.leaderboardActions .glowOnHover {
+  width: 100%;
+}
+
+.leaderboardView .tableContainer::-webkit-scrollbar {
+  width: 8px;
+}
+
+.leaderboardView .tableContainer::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 10px;
 }
 
-.tableContainer::-webkit-scrollbar-thumb {
-  background: #888;
-  /* Color of the thumb */
+.leaderboardView .tableContainer::-webkit-scrollbar-thumb {
+  background: rgba(226, 184, 66, 0.5);
   border-radius: 10px;
-}
-
-.tableContainer::-webkit-scrollbar-thumb:hover {
-  background: #555;
-  /* Color of the thumb on hover */
 }
 
 @keyframes flip {
@@ -449,14 +588,32 @@
   }
 }
 
+.quizPage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
 .toolbar {
-  background-color: #4F1787;
+  background-color: #4f1787;
   width: 100%;
   position: relative;
   top: 0;
   padding: 16px 13%;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px;
+}
+
+.timerIcon {
+  width: auto;
+  height: auto;
+  max-width: 50px;
+  max-height: 50px;
 }
 
 .timer {
@@ -472,11 +629,15 @@
 
 .logoImage {
   position: absolute;
-  top:13%;
+  top: 13%;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: -10;
   align-self: center;
   border-radius: 50%;
   opacity: 0.1;
+  width: min(320px, 70vw) !important;
+  height: auto !important;
 }
 
 .questionContainer {
@@ -733,77 +894,255 @@
   }
 }
 
-/* Mobile */
-@media (max-width: 700px) {
+/* Large screens — match input width, comfortable tap target */
+@media (min-width: 769px) {
+  .form {
+    max-width: 420px;
+    padding: 28px 40px 36px;
+    row-gap: 32px;
+  }
+
+  .input {
+    height: 56px;
+    font-size: 18px;
+  }
+
+  .glowOnHover {
+    height: 58px;
+    font-size: 1.2rem;
+    border-radius: 14px;
+  }
+
+  .actionContainer :global(.view-score) {
+    height: 52px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .form {
+    max-width: 440px;
+  }
+
+  .glowOnHover {
+    height: 62px;
+    font-size: 1.25rem;
+  }
+
+  .leaderboardView {
+    max-width: 560px;
+  }
+
+  .leaderboardCard {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .main {
+    padding: 1.25rem 1rem 2rem;
+    row-gap: 12px;
+    min-height: 100dvh;
+    justify-content: flex-start;
+  }
+
+  .description {
+    max-width: 100%;
+  }
+
+  .title {
+    font-size: 1.25rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .form {
+    padding: 16px;
+    margin-top: 8px;
+    row-gap: 20px;
+  }
+
   .content {
-    padding: 4rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .actionContainer {
+    width: 100%;
+  }
+
+  .glowOnHover {
+    height: 50px;
+    font-size: 16px;
+  }
+
+  .counter {
+    font-size: clamp(5rem, 28vw, 10rem);
+  }
+
+  .leaderboardView {
+    max-width: 100%;
+    gap: 1rem;
+  }
+
+  .leaderboardCard {
+    padding: 1rem 0.75rem;
+    border-radius: 16px;
+  }
+
+  .leaderboardView .tableContainer {
+    max-height: min(48vh, 360px);
+  }
+
+  .leaderboardTable th,
+  .leaderboardTable td {
+    padding: 0.65rem 0.35rem;
+    font-size: 0.9rem;
+  }
+
+  .leaderboardTable th:nth-child(2),
+  .leaderboardTable td:nth-child(2) {
+    padding-left: 0.65rem;
+  }
+
+  .toolbar {
+    padding: 12px 16px;
+    gap: 8px 12px;
+  }
+
+  .name {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 45%;
+  }
+
+  .name h2 {
+    font-size: 1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-left: 6px;
+    padding-top: 0;
+  }
+
+  .timer {
+    flex-shrink: 0;
+  }
+
+  .timer h1 {
+    font-size: 1.35rem;
+    padding-left: 4px;
+    padding-top: 0;
+  }
+
+  .timerIcon,
+  .userImage {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .progressContainer {
+    width: 100%;
+    flex-basis: 100%;
+    margin-top: 4px;
+    height: 26px;
+    padding: 4px;
+  }
+
+  .progressBar {
+    height: 18px;
+    top: -24%;
+  }
+
+  .progressIcon {
+    width: 36px;
+    height: 36px;
+    right: -14px;
+    top: -9px;
+  }
+
+  .questionContainer {
+    margin: 12px 8px 72px;
+    padding: 16px 12px 24px;
+    height: auto;
+    min-height: 0;
+    flex: 1;
+    border-radius: 20px;
+  }
+
+  .question {
+    font-size: clamp(1.15rem, 4.5vw, 1.5rem);
+    gap: 12px;
+    margin-top: 8%;
+    text-align: center;
+  }
+
+  .optionContainer {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .option {
+    height: auto;
+    min-height: 72px;
+    padding: 16px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .logoImage {
+    top: 10%;
+    width: min(200px, 55vw) !important;
+  }
+
+  .bottomContainer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: auto;
+    min-height: 56px;
+    padding: 12px 16px;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .bottomDiv {
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .animationContainer {
+    width: 100%;
+    height: 100%;
+  }
+
+  .animationContainer2 {
+    width: 100%;
+    height: 100%;
   }
 
   .grid {
     grid-template-columns: 1fr;
-    margin-bottom: 120px;
-    max-width: 320px;
-    text-align: center;
+    max-width: 100%;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .name {
+    max-width: 40%;
   }
 
-  .card {
-    padding: 1rem 2.5rem;
+  .timer h1 {
+    font-size: 1.15rem;
   }
 
-  .card h2 {
-    margin-bottom: 0.5rem;
-  }
-
-  .center {
-    padding: 8rem 0 6rem;
-  }
-
-  .center::before {
-    transform: none;
-    height: 300px;
-  }
-
-  .description {
-    font-size: 0.8rem;
-    font-family:'Raleway';
-  }
-
-  .description a {
-    padding: 1rem;
-  }
-
-  .description p,
-  .description div {
-    display: flex;
-    justify-content: center;
-    position: fixed;
-    width: 100%;
-  }
-
-  .description p {
-    align-items: center;
-    inset: 0 0 auto;
-    padding: 2rem 1rem 1.4rem;
-    border-radius: 0;
-    border: none;
-    border-bottom: 1px solid rgba(var(--callout-border-rgb), 0.25);
-    background: linear-gradient(to bottom,
-        rgba(var(--background-start-rgb), 1),
-        rgba(var(--callout-rgb), 0.5));
-    background-clip: padding-box;
-    backdrop-filter: blur(24px);
-  }
-
-  .description div {
-    align-items: flex-end;
-    pointer-events: none;
-    inset: auto 0 0;
-    padding: 2rem;
-    height: 200px;
-    background: linear-gradient(to bottom,
-        transparent 0%,
-        rgb(var(--background-end-rgb)) 40%);
-    z-index: 1;
+  .question {
+    font-size: 1.05rem;
   }
 }
 

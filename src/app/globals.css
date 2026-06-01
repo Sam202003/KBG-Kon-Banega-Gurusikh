@@ -80,15 +80,13 @@ html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  }
-  
-  body {
-    color: rgb(var(--foreground-rgb));
-    /* background: linear-gradient(to bottom, transparent, #15CDEC) #05AFEE; */
-    /* background: linear-gradient(to right, #05AFEE , #15CDEC , #56D3E6,  #56D3E6 ,  #05AFEE ); */
-    /* background: radial-gradient(circle at 12.3% 19.3%, rgb(85, 88, 218) 0%, rgb(95, 209, 249) 100.2%); */
-    background: radial-gradient(circle at 50% 0%, #020024 0%, #5e0979 35%, #00d4ff 100%);;
-    height: 100vh;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: radial-gradient(circle at 50% 0%, #020024 0%, #5e0979 35%, #00d4ff 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 a {
@@ -149,22 +147,21 @@ thead {
   box-shadow: 0 4px 15px 0 rgba(116, 79, 168, 0.75);
 }
 
-.view-score{
-  background: #FFFF;
-  box-shadow: #eee;
-  border-radius: 10px;
+.view-score {
+  background: #ffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
   color: #180161;
   cursor: pointer;
   font-size: 15px;
-  font-family:'Raleway';
+  font-family: "Raleway";
   font-weight: 600;
-  height: 42px;
-  margin: 20px;
+  height: 52px;
+  margin: 0;
   text-align: center;
-  width: 220px;
+  width: 100%;
   outline: none;
-  border:none
-
+  border: none;
 }
 
 table {

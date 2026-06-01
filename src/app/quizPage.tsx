@@ -216,7 +216,7 @@ const QuizPage: React.FC<QuizPageProps> = ({ submit, user }) => {
   };
 
   return (
-    <>
+    <div className={styles.quizPage}>
       <div className={styles.toolbar}>
         <div className={styles.name}>
           <Image
@@ -225,6 +225,7 @@ const QuizPage: React.FC<QuizPageProps> = ({ submit, user }) => {
             height={50}
             width={50}
             alt="user"
+            sizes="36px"
           />
           <h2 className={styles.timerTxt}>{user.name}</h2>
         </div>
@@ -235,6 +236,7 @@ const QuizPage: React.FC<QuizPageProps> = ({ submit, user }) => {
             width={50}
             alt="timer"
             className={styles.timerIcon}
+            sizes="36px"
           />
           <h1 className={styles.timerTxt}>{`${formatTimer(timer)}`}</h1>
         </div>
@@ -264,8 +266,9 @@ const QuizPage: React.FC<QuizPageProps> = ({ submit, user }) => {
           src="/logo_kbg.png"
           height={370}
           width={370}
-          alt="timer"
+          alt="KBG logo"
           className={styles.logoImage}
+          sizes="(max-width: 768px) 55vw, 320px"
         />
         {questions[currentQuestionIndex] && (
           <>
@@ -324,7 +327,7 @@ const QuizPage: React.FC<QuizPageProps> = ({ submit, user }) => {
           </div>
         </>
       )}
-    </>
+    </div>
   );
 };
 export default QuizPage;

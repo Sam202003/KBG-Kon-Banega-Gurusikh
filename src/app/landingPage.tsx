@@ -70,7 +70,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ submit }) => {
   };
 
   return (
-    <main className={styles.main}>
+    <main className={`${styles.main} ${viewScore ? styles.mainLeaderboard : ""}`}>
       {!viewScore ? (
         <>
           <div className={styles.description}>
@@ -81,6 +81,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ submit }) => {
                 alt="kaun banega gurusikh"
                 width={350}
                 height={350}
+                sizes="(max-width: 768px) 78vw, 280px"
+                priority
               />
             </div>
           </div>
@@ -118,41 +120,58 @@ const LandingPage: React.FC<LandingPageProps> = ({ submit }) => {
           </div>
         </>
       ) : (
-        <div className={`${styles.tableContainer} ${flipClass}`}>
-          <table className={styles.table}>
+        <div className={`${styles.leaderboardView} ${flipClass}`}>
+          <div className={styles.leaderboardCard}>
             <Image
               src="/logo_kbg.png"
-              height={320}
-              width={320}
-              alt="timer"
-              className={`${styles.logoImage} ${styles.alignCenter}`}
+              height={240}
+              width={240}
+              alt=""
+              aria-hidden
+              className={styles.leaderboardLogo}
+              sizes="220px"
             />
-            <thead>
-              <tr>
-                <th>Sr</th>
-                <th>Name</th>
-                <th>Score</th>
-              </tr>
-            </thead>
-            <tbody>
-              {scoreCards.map((data: UserDataModel, index: number) => (
-                <tr key={index}>
-                  <td>{index + 1}</td>
-                  <td>{data.name}</td>
-                  <td>{data.score * 10}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+            <h2 className={styles.leaderboardTitle}>Leaderboard</h2>
+            <div className={styles.tableContainer}>
+              <table className={styles.leaderboardTable}>
+                <thead>
+                  <tr>
+                    <th>Sr</th>
+                    <th>Name</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {scoreCards.length === 0 ? (
+                    <tr>
+                      <td colSpan={3} className={styles.leaderboardEmpty}>
+                        No scores yet. Play a quiz to get on the board!
+                      </td>
+                    </tr>
+                  ) : (
+                    scoreCards.map((data: UserDataModel, index: number) => (
+                      <tr key={`${data.name}-${index}`}>
+                        <td>{index + 1}</td>
+                        <td>{data.name}</td>
+                        <td>{data.score * 10}</td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className={styles.leaderboardActions}>
+            <button
+              className={styles.glowOnHover}
+              type="button"
+              onClick={handleGoBack}
+            >
+              Go Back
+            </button>
+          </div>
         </div>
       )}
-      {hasScoreCards && viewScore ? (
-        <div>
-          <button className={styles.glowOnHover} onClick={handleGoBack}>
-            Go Back
-          </button>
-        </div>
-      ) : null}
     </main>
   );
 };
